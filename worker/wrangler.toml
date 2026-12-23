@@ -1,0 +1,18 @@
+name = "cloudflare-temp-email"
+main = "src/worker.ts"
+compatibility_date = "2025-04-01"
+compatibility_flags = [ "nodejs_compat" ]
+keep_vars = true
+routes = [ { pattern = "tempmail-api.x77.kdns.fr", custom_domain = true } ]
+[vars]
+DEFAULT_LANG = "zh"
+PREFIX = "tmp"
+DEFAULT_DOMAINS = ["mail.x77.kdns.fr"]
+DOMAINS = ["mail.x77.kdns.fr"]
+ENABLE_USER_CREATE_EMAIL = true
+ENABLE_USER_DELETE_EMAIL = true
+ENABLE_AUTO_REPLY = false
+[[d1_databases]]
+binding = "DB"
+database_name = "temp-email-db"
+database_id = "d5b7d25d-f3cf-4740-948f-4c1d0459ddc9"
