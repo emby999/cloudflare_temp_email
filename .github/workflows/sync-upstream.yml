@@ -12,5 +12,9 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git remote add upstream https://github.com/dreamhunter2333/cloudflare_temp_email.git
           git fetch upstream main
-          git merge upstream/main --no-edit || { git checkout --ours worker/wrangler.toml .github/workflows/sync-upstream.yml; git add -A; git commit --no-edit; }
+          git merge upstream/main --no-edit || { git checkout --ours worker/wrangler.toml .github/workflows/; git add -A; git commit --no-edit; }
+          rm -rf .github/workflows
+          git checkout ORIG_HEAD -- .github/workflows/
+          git add -A .github/workflows/
+          git diff --cached --quiet || git commit --amend --no-edit
           git push
